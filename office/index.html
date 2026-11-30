@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도레 비서실</title>
+<meta name="description" content="도레의 비서실 — 하루를 챙기는 작은 대시보드">
+<meta name="theme-color" content="#FBF3E6">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도레 비서실">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --cream:#FBF4E8; --cream-2:#FFFCF6; --card:#FFFDF9;
+  --ink:#463528; --ink-2:#7E6B58; --ink-3:#A6927D;
+  --line:rgba(150,115,80,.15); --line-2:rgba(150,115,80,.10);
+  --rose:#F0A6B3; --rose-soft:#FDE9EC; --rose-deep:#BF6A7C;
+  --peach:#F5C39A; --peach-soft:#FDEDDD; --peach-deep:#B97A44;
+  --sage:#A9C4A1; --sage-soft:#EAF2E4; --sage-deep:#5F7C57;
+  --butter:#F0D48B; --butter-soft:#FBF1D6; --butter-deep:#A8862F;
+  --urgent:#DD614A; --urgent-soft:#FCE7E0;
+  --shadow:0 10px 26px rgba(140,105,70,.10), 0 2px 6px rgba(140,105,70,.05);
+  --shadow-lg:0 18px 44px -16px rgba(140,105,70,.40);
+  --r:22px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font); color:var(--ink); background:var(--cream);
+  background-image:
+    radial-gradient(1100px 620px at 8% -12%, #FFF8EA 0%, rgba(255,248,234,0) 62%),
+    radial-gradient(900px 520px at 108% -6%, #FDEBE2 0%, rgba(253,235,226,0) 58%),
+    radial-gradient(700px 500px at 50% 120%, #F7EBD8 0%, rgba(247,235,216,0) 60%);
+  background-attachment:fixed;
+  min-height:100vh; min-height:100dvh;
+  line-height:1.5; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  padding:calc(env(safe-area-inset-top) + 10px) 0 10px;
+  background:linear-gradient(rgba(251,244,232,.95), rgba(251,244,232,.72) 70%, rgba(251,244,232,0));
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+.topbar-in{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand img{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(150,110,70,.16)}
+.brand b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.brand small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+.iconbtn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,253,249,.92); border:1px solid var(--line);
+  box-shadow:0 3px 10px rgba(150,110,70,.08); color:var(--ink-2);
+  transition:transform .15s ease, background .15s ease;
+}
+.iconbtn:active{transform:scale(.93);background:#fff4e4}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; margin:4px 18px 0; padding:14px;
+  border-radius:30px;
+  background:linear-gradient(158deg,#FFFAF0 0%,#F9EAD6 58%,#F4DFC4 100%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:var(--shadow-lg);
+  overflow:hidden; isolation:isolate;
+}
+.hero:after{
+  content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,#FFE3CB, rgba(255,227,203,0) 70%);pointer-events:none;z-index:-1;
+}
+.hero-inner{display:flex;flex-direction:column;gap:2px;position:relative}
+.hero-art{
+  position:relative;border-radius:22px;overflow:hidden;
+  background:transparent;
+}
+.hero-art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;transform:scale(1.005)}
+.hero-side{padding:14px 6px 4px}
+.hello{font-size:12.5px;font-weight:700;color:var(--peach-deep);letter-spacing:0}
+.hero h1{
+  margin-top:4px;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.035em;
+}
+.hero h1 span{color:var(--rose-deep)}
+.hero .today{margin-top:6px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.bubble{
+  position:relative;margin-top:16px;background:#FFFDF9;border:1px solid var(--line);
+  border-radius:18px;padding:12px 14px;box-shadow:0 10px 22px rgba(150,110,70,.10);
+}
+.bubble:before{
+  content:"";position:absolute;top:-7px;left:22px;width:13px;height:13px;background:#FFFDF9;
+  border-left:1px solid var(--line);border-top:1px solid var(--line);
+  transform:rotate(45deg);border-radius:3px 0 0 0;
+}
+.bubble .who{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--rose-deep);letter-spacing:.01em}
+.bubble .who i{width:6px;height:6px;border-radius:50%;background:var(--rose);display:inline-block}
+.bubble p{margin-top:5px;font-size:13.5px;line-height:1.62;color:#5A4737;font-weight:500}
+
+/* ---------- chips ---------- */
+.chips{
+  display:flex;gap:10px;overflow-x:auto;padding:14px 18px 2px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;min-width:108px;scroll-snap-align:start;
+  padding:11px 15px 11px;border-radius:18px;background:#FFFDF9;border:1px solid var(--line);
+  box-shadow:0 6px 16px rgba(150,110,70,.08);
+}
+.chip .v{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.chip .l{margin-top:3px;font-size:11px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.chip.c-peach{background:linear-gradient(160deg,#FFF3E4,#FDE6D2)}
+.chip.c-rose{background:linear-gradient(160deg,#FFF0F3,#FBDFE6)}
+.chip.c-urgent{background:linear-gradient(160deg,#FFF0EA,#FBDDD4)}
+.chip.c-sage{background:linear-gradient(160deg,#F3F8EE,#E4EFDC)}
+.chip.c-urgent .v{color:#C24C36}
+.chip.c-rose .v{color:#B2566A}
+.chip.c-peach .v{color:#AE6C34}
+.chip.c-sage .v{color:#4F6C48}
+
+/* ---------- filters ---------- */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:16px 18px 2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:700;
+  color:var(--ink-2);background:rgba(255,253,249,.9);border:1px solid var(--line);
+  transition:all .16s ease;
+}
+.tab[aria-selected="true"]{background:#5B4634;color:#FFF8EE;border-color:#5B4634;box-shadow:0 6px 16px rgba(91,70,52,.22)}
+.tab:active{transform:scale(.97)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:14px;padding:14px 18px 10px}
+.card{
+  position:relative;padding:16px 16px 14px;border-radius:var(--r);
+  background:linear-gradient(180deg,#FFFDF9 0%,#FFFAF2 100%);
+  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+  cursor:pointer;
+  animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 4px 4px 0;background:var(--accent,var(--peach))}
+.card:active{transform:scale(.985);box-shadow:0 4px 14px rgba(140,105,70,.12)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tile{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  background:var(--accent-soft,#FDEDDD);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 -2px 6px rgba(150,110,70,.06);
+}
+.badge{
+  font-size:11px;font-weight:800;letter-spacing:-.01em;padding:5px 9px;border-radius:999px;white-space:nowrap;
+  background:var(--accent-soft,#FDEDDD);color:var(--accent-deep,#AE6C34);
+}
+.badge.b-urgent{background:var(--urgent-soft);color:#C24C36}
+.badge.b-up{background:#FCE7E1;color:#C0432F}
+.card h2{margin:11px 0 7px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+.sum li{
+  position:relative;padding-left:11px;font-size:12.5px;line-height:1.6;color:var(--ink-2);
+  margin-top:3px;font-weight:500;
+}
+.sum li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--accent,#F5C39A);opacity:.9}
+.card-foot{
+  margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2);
+  display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--ink-3);
+}
+.card-foot .cnt{display:flex;align-items:center;gap:5px}
+.card-foot .more{display:flex;align-items:center;gap:4px;color:var(--accent-deep,#AE6C34)}
+.card-foot .more svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acc-rose{--accent:var(--rose);--accent-soft:var(--rose-soft);--accent-deep:var(--rose-deep)}
+.acc-peach{--accent:var(--peach);--accent-soft:var(--peach-soft);--accent-deep:var(--peach-deep)}
+.acc-sage{--accent:var(--sage);--accent-soft:var(--sage-soft);--accent-deep:var(--sage-deep)}
+.acc-butter{--accent:var(--butter);--accent-soft:var(--butter-soft);--accent-deep:var(--butter-deep)}
+
+.empty{margin:26px 18px;padding:24px;text-align:center;border-radius:20px;background:#FFF9F0;border:1px dashed var(--line);color:var(--ink-3);font-size:13px;font-weight:600}
+
+/* ---------- footer ---------- */
+.foot{padding:12px 18px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.foot p{font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.01em}
+.foot .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sage);margin-right:5px;vertical-align:middle}
+
+/* ---------- sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(58,40,26,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .24s ease}
+.sheet-wrap.open .sheet-backdrop{opacity:1}
+.sheet{
+  position:relative;width:100%;max-width:620px;max-height:88vh;max-height:88dvh;
+  background:var(--card);border-radius:26px 26px 0 0;display:flex;flex-direction:column;
+  box-shadow:0 -12px 44px rgba(58,40,26,.26);
+  transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.85,.2,1);
+  overflow:hidden;
+}
+.sheet-wrap.open .sheet{transform:none}
+.sheet-grab{width:100%;padding:9px 0 3px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.sheet-grab i{width:40px;height:4px;border-radius:99px;background:#E4D3BE;display:block}
+.sheet-head{display:flex;align-items:center;gap:11px;padding:4px 18px 12px;border-bottom:1px solid var(--line-2)}
+.sheet-head .tile{width:38px;height:38px;font-size:19px;border-radius:12px}
+.sheet-head h2{font-size:17px;font-weight:800;letter-spacing:-.03em;flex:1;min-width:0}
+.sheet-head .badge{flex:0 0 auto}
+.sheet-close{width:32px;height:32px;border-radius:50%;background:#F7EEE1;display:grid;place-items:center;color:var(--ink-2);flex:0 0 auto}
+.sheet-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.progress{height:3px;background:#F3E7D6}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),#C9DCBF);transition:width .3s ease}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px calc(22px + env(safe-area-inset-bottom))}
+.sec{padding:14px 0 4px}
+.sec+.sec{border-top:1px solid var(--line-2)}
+.sec h3{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin-bottom:8px}
+.items li{position:relative;padding-left:13px;font-size:13px;line-height:1.62;color:#5C4A3A;margin-bottom:6px;font-weight:500}
+.items li:before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:#E2CDB4}
+.items em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:1px}
+.todos{margin-top:2px}
+.todo{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin-bottom:8px;
+  background:#FFF9EF;border:1px solid var(--line-2);border-radius:14px;cursor:pointer;
+  transition:background .15s ease;
+}
+.todo:active{background:#FFF3E1}
+.todo input{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;flex:0 0 auto;margin:0;
+  border-radius:8px;border:2px solid #DCC8AC;background:#fff;position:relative;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;
+}
+.todo input:checked{background:var(--sage);border-color:var(--sage)}
+.todo input:checked:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(42deg)}
+.todo .t{font-size:13px;line-height:1.5;font-weight:600;color:#54432F}
+.todo .t em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:2px}
+.todo.done{background:#F7F4EC}
+.todo.done .t{text-decoration:line-through;color:var(--ink-3);font-weight:500}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.links a{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;
+  background:linear-gradient(180deg,#FFFDF9,#FFF6E9);border:1px solid var(--line);font-size:13px;font-weight:700;
+}
+.links a span{flex:1;min-width:0}
+.links a em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--ink-3);margin-top:1px}
+.links a svg{width:14px;height:14px;fill:none;stroke:var(--peach-deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.links a:active{background:#FFF1DC}
+
+/* ---------- about ---------- */
+.about p{font-size:13px;line-height:1.7;color:#5C4A3A;margin-bottom:10px;font-weight:500}
+.about .kbd{display:inline-block;padding:1px 7px;border-radius:6px;background:#F4E8D6;font-size:11.5px;font-weight:700;color:#7A6247}
+.about .ok{display:flex;gap:8px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:var(--sage-soft);font-size:12.5px;font-weight:600;color:var(--sage-deep);line-height:1.6}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,18px);
+  z-index:120;padding:11px 18px;border-radius:999px;background:rgba(70,53,40,.94);color:#FFF7EA;
+  font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s ease;
+  box-shadow:0 10px 26px rgba(70,53,40,.3);white-space:nowrap;max-width:86vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- lock ---------- */
+#lock{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 24px calc(24px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(760px 480px at 50% -6%, #FFF7E8 0%, rgba(255,247,232,0) 62%),
+    radial-gradient(600px 400px at 50% 108%, #F9E9D6 0%, rgba(249,233,214,0) 60%),
+    var(--cream);
+  transition:opacity .35s ease, visibility .35s ease;
+}
+#lock.hide{opacity:0;visibility:hidden;pointer-events:none}
+.lock-card{width:100%;max-width:330px;text-align:center;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+.lock-room{
+  width:84px;height:84px;border-radius:26px;margin:0 auto 14px;overflow:hidden;
+  background:#FFFDF8;border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 14px 30px rgba(150,110,70,.18);
+}
+.lock-room img{width:100%;height:100%;object-fit:cover;display:block}
+.lock-card h1{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.lock-card .sub{margin-top:5px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.dots{display:flex;justify-content:center;gap:16px;margin:22px 0 6px;height:16px;align-items:center}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid #D8C2A6;background:transparent;transition:all .18s ease}
+.dots i.on{background:var(--rose);border-color:var(--rose);transform:scale(1.06)}
+.lock-card.shake .dots{animation:shake .4s ease}
+.err{height:18px;margin-top:6px;font-size:11.5px;font-weight:700;color:#C24C36;opacity:0;transition:opacity .2s ease}
+.err.show{opacity:1}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:10px}
+.pad button{
+  height:60px;border-radius:20px;background:rgba(255,253,249,.96);border:1px solid var(--line);
+  font-size:22px;font-weight:600;color:#54402C;box-shadow:0 3px 10px rgba(150,110,70,.07);
+  transition:transform .1s ease,background .1s ease;
+  display:grid;place-items:center;
+}
+.pad button:active{transform:scale(.95);background:#FFF0DA}
+.pad button.blank{background:transparent;border:0;box-shadow:none;pointer-events:none}
+.pad button.del{font-size:16px;color:var(--ink-2)}
+.pad button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.remember{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.remember input{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:6px;border:2px solid #D8C2A6;
+  background:#fff;position:relative;margin:0;cursor:pointer;
+}
+.remember input:checked{background:var(--sage);border-color:var(--sage)}
+.remember input:checked:after{content:"";position:absolute;left:4.5px;top:1px;width:5px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(42deg)}
+.lock-note{margin-top:22px;font-size:10.5px;font-weight:600;color:var(--ink-3);line-height:1.6}
+.lock-loading{display:flex;align-items:center;justify-content:center;gap:8px;height:16px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #E4D3BE;border-top-color:var(--peach-deep);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- desktop ---------- */
+@media (min-width:700px){
+  .topbar-in{padding:0 28px}
+  .hero{margin:10px 28px 0;padding:18px}
+  .hero-inner{flex-direction:row;align-items:center;gap:24px}
+  .hero-art{flex:0 0 46%;max-width:420px}
+  .hero-side{flex:1;padding:6px 10px 6px 0}
+  .hero h1{font-size:34px}
+  .bubble{margin-top:18px}
+  .chips{padding:18px 28px 2px;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .chip{flex:1 1 0;min-width:0}
+  .filters{padding:16px 28px 2px}
+  .grid{grid-template-columns:1fr 1fr;padding:16px 28px 10px;gap:16px}
+  .card h2{font-size:17px}
+  .sheet-wrap{align-items:center}
+  .sheet{border-radius:26px;max-height:84vh;transform:translateY(18px) scale(.97);opacity:0;transition:transform .28s ease,opacity .28s ease}
+  .sheet-wrap.open .sheet{transform:none;opacity:1}
+  .sheet-grab{display:none}
+  .sheet-head{padding-top:14px}
+}
+@media (min-width:1040px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero h1{font-size:36px}
+  .hero-art{flex:0 0 42%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── 잠금 화면 ───────── -->
+<div id="lock">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-room"><img src="icon-192.png" alt="도레의 방"></div>
+    <h1>도레 비서실</h1>
+    <p class="sub">도레 비서실 잠금 해제 · 4자리 PIN 입력</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="err" id="err"></div>
+    <div class="pad" id="pad">
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" class="blank" tabindex="-1"></button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" class="del" data-k="del" aria-label="지우기">
+        <svg viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>
+      </button>
+    </div>
+    <label class="remember"><input type="checkbox" id="remember"> 이 기기에서 잠금 기억</label>
+    <p class="lock-note">도레가 암호화해서 보관하는 비서실이에요<br>PIN은 도레만 알고 있어요</p>
+  </div>
+</div>
+
+<!-- ───────── 대시보드 ───────── -->
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-in">
+  <div class="brand">
+    <img src="icon-192.png" alt="">
+    <div><b>도레 비서실</b><small>DORE OFFICE</small></div>
+  </div>
+  <button class="iconbtn" id="btnInfo" aria-label="안내">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+  </button>
+  <button class="iconbtn" id="btnLock" aria-label="잠그기">
+    <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></svg>
+  </button>
+  </div>
+</header>
+
+<main class="wrap" id="app" hidden>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-art"><picture><source srcset="dore-room.webp" type="image/webp"><img src="dore-room.png" alt="도레의 방 일러스트" width="900" height="900"></picture></div>
+      <div class="hero-side">
+        <p class="hello" id="hello">오늘도 반가워요</p>
+        <h1>도레 <span>비서실</span></h1>
+        <p class="today" id="today"></p>
+        <div class="bubble">
+          <div class="who"><i></i>도레의 한마디</div>
+          <p id="doreLine"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="filters" id="filters" role="tablist" aria-label="필터">
+    <button class="tab" role="tab" data-cat="all" aria-selected="true">전체</button>
+    <button class="tab" role="tab" data-cat="urgent" aria-selected="false">긴급·마감</button>
+    <button class="tab" role="tab" data-cat="invest" aria-selected="false">투자</button>
+    <button class="tab" role="tab" data-cat="life" aria-selected="false">결혼·생활</button>
+  </div>
+
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty" hidden>이 필터에는 아직 카드가 없어요</div>
+
+  <footer class="foot">
+    <p><span class="dot"></span><span id="footText"></span></p>
+  </footer>
+</main>
+
+<div id="sheetRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="cfg">
+{"data":"data.enc.json","aad":"dore-office-v1","title":"도레 비서실"}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  const CFG = JSON.parse(document.getElementById("cfg").textContent);
+  const AAD = new TextEncoder().encode(CFG.aad || "dore-office-v1");
+  const K = "dore-office";
+  const S = {todos:"dore.todos.v2", pin:"dore.pin.v2", rem:"dore.remember.v2"};
+  const $ = s => document.querySelector(s);
+
+  let DATA = null, BOX = null, activeCat = "all", pinBuf = "", busy = false;
+  let todos = {};
+  try { todos = JSON.parse(localStorage.getItem(S.todos) || "{}") || {}; } catch(e){ todos = {}; }
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad2 = n => String(n).padStart(2,"0");
+  const kstToday = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Seoul"});
+  function ddays(dateStr){
+    if(!dateStr) return null;
+    const a = Date.parse(kstToday() + "T00:00:00Z");
+    const b = Date.parse(dateStr + "T00:00:00Z");
+    if(isNaN(b)) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  function ddayText(dateStr){
+    const n = ddays(dateStr);
+    if(n === null) return "";
+    return n > 0 ? "D-" + n : (n === 0 ? "D-DAY" : "D+" + (-n));
+  }
+  function b64ToBytes(b64){
+    const bin = atob(b64), u = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  const obf = s => btoa([...s].map((c,i)=>String.fromCharCode(c.charCodeAt(0) ^ K.charCodeAt(i % K.length))).join(""));
+  function deob(s){
+    try{ return [...atob(s)].map((c,i)=>String.fromCharCode(c.charCodeAt(0) ^ K.charCodeAt(i % K.length))).join(""); }
+    catch(e){ return null; }
+  }
+  function toast(msg){
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+  function saveTodos(){ try{ localStorage.setItem(S.todos, JSON.stringify(todos)); }catch(e){} }
+
+  /* ---------- crypto ---------- */
+  async function loadBox(){
+    if(BOX) return BOX;
+    let res;
+    try{ res = await fetch(CFG.data + "?t=" + Date.now(), {cache:"no-store"}); }
+    catch(e){ throw new Error("NETWORK"); }
+    if(!res.ok) throw new Error("NETWORK");
+    BOX = await res.json();
+    return BOX;
+  }
+  async function decrypt(pin){
+    const box = await loadBox();
+    const salt = b64ToBytes(box.kdf.salt), iv = b64ToBytes(box.iv), ct = b64ToBytes(box.ct);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt, iterations: box.kdf.iter, hash:"SHA-256"},
+      base, {name:"AES-GCM", length:256}, false, ["decrypt"]
+    );
+    const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv, additionalData: AAD}, key, ct);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  /* ---------- lock screen ---------- */
+  const lockEl = $("#lock"), dotsEl = $("#dots"), errEl = $("#err"), cardEl = $("#lockCard");
+  const rememberEl = $("#remember");
+  let rememberPref = localStorage.getItem(S.rem) === "1";
+  rememberEl.checked = rememberPref;
+
+  function setDots(n){
+    [...dotsEl.children].forEach((d,i)=>d.classList.toggle("on", i < n));
+  }
+  function lockError(msg){
+    errEl.textContent = msg; errEl.classList.add("show");
+    cardEl.classList.add("shake");
+    setTimeout(()=>cardEl.classList.remove("shake"), 450);
+    setTimeout(()=>errEl.classList.remove("show"), 2600);
+  }
+  function lockLoading(on){
+    busy = on;
+    dotsEl.hidden = on;
+    if(on){
+      errEl.classList.remove("show");
+      if(!$("#loadingLine")){
+        const l = document.createElement("div");
+        l.id = "loadingLine"; l.className = "lock-loading";
+        l.innerHTML = '<span class="spin"></span>여는 중…';
+        dotsEl.parentNode.insertBefore(l, dotsEl.nextSibling);
+      }
+      $("#loadingLine").hidden = false;
+    } else if($("#loadingLine")){
+      $("#loadingLine").hidden = true;
+      dotsEl.hidden = false;
+    }
+  }
+  function pressKey(k){
+    if(busy) return;
+    if(k === "del"){ pinBuf = pinBuf.slice(0,-1); setDots(pinBuf.length); return; }
+    if(pinBuf.length >= 4) return;
+    pinBuf += k; setDots(pinBuf.length);
+    if(navigator.vibrate) navigator.vibrate(6);
+    if(pinBuf.length === 4){
+      const pin = pinBuf;
+      setTimeout(()=>submitPin(pin), 90);
+    }
+  }
+  async function submitPin(pin){
+    lockLoading(true);
+    try{
+      const data = await decrypt(pin);
+      rememberPref = rememberEl.checked;
+      try{
+        localStorage.setItem(S.rem, rememberPref ? "1" : "0");
+        if(rememberPref) localStorage.setItem(S.pin, obf(pin));
+        else { localStorage.removeItem(S.pin); }
+      }catch(e){}
+      DATA = data;
+      paint();
+      pinBuf = ""; setDots(0);
+      lockEl.classList.add("hide");
+      $("#topbar").hidden = false; $("#app").hidden = false;
+      window.scrollTo(0,0);
+    }catch(err){
+      pinBuf = ""; setDots(0);
+      const msg = String((err && err.message) || err || "");
+      lockError(msg === "NETWORK"
+        ? "자료를 불러오지 못했어요. 잠시 후 다시 시도해 주세요"
+        : "PIN이 맞지 않아요");
+    }finally{
+      lockLoading(false);
+    }
+  }
+  $("#pad").addEventListener("click", e=>{
+    const b = e.target.closest("button[data-k]");
+    if(b) pressKey(b.dataset.k);
+  });
+  document.addEventListener("keydown", e=>{
+    if(lockEl.classList.contains("hide")) return;
+    if(/^[0-9]$/.test(e.key)) pressKey(e.key);
+    else if(e.key === "Backspace") pressKey("del");
+  });
+
+  /* ---------- paint ---------- */
+  function paint(){
+    const now = new Date();
+    const ko = new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul", month:"long", day:"numeric", weekday:"long"}).format(now);
+    $("#hello").textContent = DATA.greeting || "안녕하세요";
+    $("#today").textContent = ko + " · 도레가 챙기고 있어요";
+    $("#doreLine").textContent = DATA.doreLine || "";
+    $("#footText").textContent = DATA.footer || "도레 비서실";
+    document.title = "도레 비서실";
+
+    // chips
+    const chips = (DATA.dday || []).map(d => {
+      const v = ddayText(d.date);
+      return `<div class="chip c-${esc(d.tone||'peach')}"><div class="v">${esc(v)}</div><div class="l">${esc(d.label)}</div></div>`;
+    });
+    const w = DATA.watchChip;
+    if(w) chips.push(`<div class="chip c-${esc(w.tone||'sage')}"><div class="v">${esc(w.value)}</div><div class="l">${esc(w.label)}</div></div>`);
+    $("#chips").innerHTML = chips.join("");
+
+    // cards
+    $("#grid").innerHTML = (DATA.cards||[]).map(cardHTML).join("");
+    applyFilter(activeCat);
+  }
+
+  function todoStats(card){
+    let done = 0, total = 0;
+    (card.sections||[]).forEach(s => (s.todos||[]).forEach(t => { total++; if(todos[t.id]) done++; }));
+    return {done, total};
+  }
+  function cardHTML(card, i){
+    const badgeText = card.badgeDate ? ddayText(card.badgeDate) : (card.badge && card.badge.text) || "";
+    const near = card.badgeDate ? (ddays(card.badgeDate) <= 7) : false;
+    const tone = near ? "urgent" : ((card.badge && card.badge.tone) || card.accent);
+    const st = todoStats(card);
+    const foot = st.total ? `<span class="cnt">✅ ${st.done}/${st.total}</span>` : `<span class="cnt">📌 메모</span>`;
+    return `<article class="card acc-${esc(card.accent||'peach')}" data-id="${esc(card.id)}" data-cats="${esc((card.cats||[]).join(' '))}" role="button" tabindex="0" aria-label="${esc(card.title)}" style="--i:${i}">
+      <div class="card-top">
+        <span class="tile">${card.emoji||"📌"}</span>
+        ${badgeText ? `<span class="badge b-${esc(tone)}">${esc(badgeText)}</span>` : ""}
+      </div>
+      <h2>${esc(card.title)}</h2>
+      <ul class="sum">${(card.summary||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="card-foot">${foot}<span class="more">자세히<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+    </article>`;
+  }
+  function applyFilter(cat){
+    activeCat = cat;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.cat === cat)));
+    let shown = 0;
+    document.querySelectorAll("#grid .card").forEach(el => {
+      const ok = cat === "all" || (el.dataset.cats || "").split(" ").includes(cat);
+      el.hidden = !ok; if(ok) shown++;
+    });
+    $("#empty").hidden = shown > 0;
+  }
+  $("#filters").addEventListener("click", e => {
+    const t = e.target.closest(".tab");
+    if(t) applyFilter(t.dataset.cat);
+  });
+
+  /* ---------- sheet ---------- */
+  const sheetRoot = $("#sheetRoot");
+  let currentSheetId = null;
+  function openSheet(id){
+    const card = (DATA.cards||[]).find(c => c.id === id);
+    currentSheetId = id;
+    if(!card) return;
+    const st = todoStats(card);
+    const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    const badgeText = card.badgeDate ? ddayText(card.badgeDate) : (card.badge && card.badge.text) || "";
+    const near = card.badgeDate ? (ddays(card.badgeDate) <= 7) : false;
+    const tone = near ? "urgent" : ((card.badge && card.badge.tone) || card.accent);
+
+    let body = "";
+    (card.sections||[]).forEach(sec => {
+      body += `<section class="sec"><h3>${esc(sec.title)}</h3>`;
+      if(sec.items){
+        body += `<ul class="items">${sec.items.map(it => `<li>${esc(it.text)}${it.note?`<em>${esc(it.note)}</em>`:""}</li>`).join("")}</ul>`;
+      }
+      if(sec.todos){
+        body += `<div class="todos">${sec.todos.map(t => {
+          const on = !!todos[t.id];
+          return `<label class="todo${on?" done":""}" data-todo-row="${esc(t.id)}">
+            <input type="checkbox" data-todo-input="${esc(t.id)}"${on?" checked":""}>
+            <span class="t">${esc(t.text)}${t.note?`<em>${esc(t.note)}</em>`:""}</span></label>`;
+        }).join("")}</div>`;
+      }
+      if(sec.links){
+        body += `<div class="links">${sec.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}${l.hint?`<em>${esc(l.hint)}</em>`:""}</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>`).join("")}</div>`;
+      }
+      body += `</section>`;
+    });
+
+    sheetRoot.innerHTML = `<div class="sheet-wrap open" id="sheetWrap">
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(card.title)}">
+        <div class="sheet-grab" id="grab"><i></i></div>
+        <div class="sheet-head">
+          <span class="tile acc-${esc(card.accent||'peach')}">${card.emoji||"📌"}</span>
+          <h2>${esc(card.title)}</h2>
+          ${badgeText ? `<span class="badge b-${esc(tone)}">${esc(badgeText)}</span>` : ""}
+          <button class="sheet-close" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="progress"><i id="sheetBar" style="width:${pct}%"></i></div>
+        <div class="sheet-body">${body}</div>
+      </div></div>`;
+    document.body.style.overflow = "hidden";
+    bindSheet();
+  }
+  function closeSheet(){
+    const wrap = $("#sheetWrap");
+    if(!wrap) return;
+    wrap.classList.remove("open");
+    document.body.style.overflow = "";
+    setTimeout(()=>{ if(!document.querySelector(".sheet-wrap.open")) sheetRoot.innerHTML = ""; }, 320);
+  }
+  function bindSheet(){
+    const wrap = $("#sheetWrap");
+    wrap.addEventListener("click", e => {
+      if(e.target.closest("[data-close]")) closeSheet();
+    });
+    wrap.addEventListener("change", e => {
+      const inp = e.target.closest("input[data-todo-input]");
+      if(!inp) return;
+      const id = inp.dataset.todoInput;
+      if(inp.checked) todos[id] = 1; else delete todos[id];
+      saveTodos();
+      const row = inp.closest(".todo");
+      row.classList.toggle("done", inp.checked);
+      refreshCounts();
+      const card = document.querySelector(`.card[data-id="${currentSheetId}"]`);
+      if(card){
+        const c = (DATA.cards||[]).find(x=>x.id===currentSheetId);
+        const st = todoStats(c);
+        const bar = $("#sheetBar");
+        if(bar) bar.style.width = (st.total ? Math.round(st.done/st.total*100) : 0) + "%";
+        if(st.total && st.done === st.total) toast("이 카드 할 일 끝! 🎉");
+      }
+    });
+    // drag to close (mobile)
+    const grab = $("#grab"), sheet = wrap.querySelector(".sheet");
+    if(grab){
+      let y0 = null;
+      grab.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; sheet.style.transition = "none"; }, {passive:true});
+      grab.addEventListener("touchmove", e => {
+        if(y0 === null) return;
+        const dy = Math.max(0, e.touches[0].clientY - y0);
+        sheet.style.transform = `translateY(${dy}px)`;
+      }, {passive:true});
+      grab.addEventListener("touchend", e => {
+        const dy = Math.max(0, (e.changedTouches[0].clientY - y0));
+        sheet.style.transition = ""; sheet.style.transform = "";
+        if(dy > 70) closeSheet();
+        y0 = null;
+      });
+    }
+  }
+  function refreshCounts(){
+    (DATA.cards||[]).forEach(c => {
+      const el = document.querySelector(`.card[data-id="${c.id}"] .card-foot .cnt`);
+      if(!el) return;
+      const st = todoStats(c);
+      if(st.total) el.textContent = `✅ ${st.done}/${st.total}`;
+    });
+  }
+
+  $("#grid").addEventListener("click", e => {
+    const card = e.target.closest(".card");
+    if(card) openSheet(card.dataset.id);
+  });
+  $("#grid").addEventListener("keydown", e => {
+    if(e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".card");
+    if(card){ e.preventDefault(); openSheet(card.dataset.id); }
+  });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape") closeSheet();
+  });
+
+  /* ---------- about ---------- */
+  function openAbout(){
+    sheetRoot.innerHTML = `<div class="sheet-wrap open" id="sheetWrap">
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="도레 비서실 안내">
+        <div class="sheet-grab"><i></i></div>
+        <div class="sheet-head">
+          <span class="tile">🏠</span>
+          <h2>도레 비서실 안내</h2>
+          <button class="sheet-close" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="progress"><i style="width:100%"></i></div>
+        <div class="sheet-body about">
+          <section class="sec">
+            <h3>🔐 잠금</h3>
+            <p>이 페이지에는 <span class="kbd">data.enc.json</span> 하나만 올라가 있어요. 4자리 PIN으로만 풀리는 암호문이라, 주소를 알아도 PIN 없이는 내용을 볼 수 없어요.</p>
+            <p>위쪽 자물쇠 버튼을 누르면 바로 잠기고, 이 기기에 기억된 PIN도 지워져요.</p>
+          </section>
+          <section class="sec">
+            <h3>🔄 매일 자동 업데이트</h3>
+            <p>도레가 매일 아침 브리핑할 때 <span class="kbd">data.json</span>을 새 내용으로 고치고 다시 암호화해 올려요. 새로고침만 하면 오늘 내용으로 바뀝니다.</p>
+            <div class="ok"><span>✅</span><span>아래 체크박스는 이 기기에서만 저장돼요. 할 일 체크는 이 브라우저에 남습니다.</span></div>
+          </section>
+          <section class="sec">
+            <h3>📱 홈 화면에 추가</h3>
+            <p>사파리에서 공유 → <b>홈 화면에 추가</b>를 누르면 앱처럼 전체 화면으로 열려요.</p>
+          </section>
+        </div>
+      </div></div>`;
+    document.body.style.overflow = "hidden";
+    bindSheet();
+  }
+  $("#btnInfo").addEventListener("click", openAbout);
+
+  $("#btnLock").addEventListener("click", () => {
+    try{ localStorage.removeItem(S.pin); localStorage.setItem(S.rem,"0"); }catch(e){}
+    rememberEl.checked = false;
+    DATA = null;
+    $("#topbar").hidden = true; $("#app").hidden = true;
+    lockEl.classList.remove("hide");
+    pinBuf = ""; setDots(0);
+    window.scrollTo(0,0);
+    toast("잠갔어요 🔒");
+  });
+
+  /* ---------- boot ---------- */
+  (async function boot(){
+    const savedRem = localStorage.getItem(S.rem) === "1";
+    const savedPin = savedRem ? deob(localStorage.getItem(S.pin) || "") : null;
+    if(savedPin && savedPin.length === 4){
+      rememberEl.checked = true;
+      lockLoading(true);
+      try{
+        DATA = await decrypt(savedPin);
+        paint();
+        lockEl.classList.add("hide");
+        $("#topbar").hidden = false; $("#app").hidden = false;
+        return;
+      }catch(e){
+        // 저장된 PIN으로 못 열면 다시 입력
+        try{ localStorage.removeItem(S.pin); localStorage.setItem(S.rem,"0"); }catch(_){}
+        rememberEl.checked = false;
+        lockError("저장된 잠금을 풀지 못했어요. PIN을 다시 입력해 주세요");
+      }finally{
+        lockLoading(false);
+      }
+    }
+    lockEl.classList.remove("hide");
+  })();
+})();
+</script>
+</body>
+</html>
