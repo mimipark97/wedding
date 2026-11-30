@@ -510,6 +510,16 @@ h1,h2,h3,p{margin:0}
 
   /* ---------- lock screen ---------- */
   const lockEl = $("#lock"), dotsEl = $("#dots"), errEl = $("#err"), cardEl = $("#lockCard");
+  function hideLock(){
+    lockEl.classList.add("hide");
+    lockEl.setAttribute("aria-hidden","true");
+    lockEl.setAttribute("inert","");
+  }
+  function showLock(){
+    lockEl.classList.remove("hide");
+    lockEl.removeAttribute("aria-hidden");
+    lockEl.removeAttribute("inert");
+  }
   const rememberEl = $("#remember");
   let rememberPref = localStorage.getItem(S.rem) === "1";
   rememberEl.checked = rememberPref;
@@ -564,7 +574,7 @@ h1,h2,h3,p{margin:0}
       DATA = data;
       paint();
       pinBuf = ""; setDots(0);
-      lockEl.classList.add("hide");
+      hideLock();
       $("#topbar").hidden = false; $("#app").hidden = false;
       window.scrollTo(0,0);
     }catch(err){
@@ -805,7 +815,7 @@ h1,h2,h3,p{margin:0}
     rememberEl.checked = false;
     DATA = null;
     $("#topbar").hidden = true; $("#app").hidden = true;
-    lockEl.classList.remove("hide");
+    showLock();
     pinBuf = ""; setDots(0);
     window.scrollTo(0,0);
     toast("잠갔어요 🔒");
@@ -821,7 +831,7 @@ h1,h2,h3,p{margin:0}
       try{
         DATA = await decrypt(savedPin);
         paint();
-        lockEl.classList.add("hide");
+        hideLock();
         $("#topbar").hidden = false; $("#app").hidden = false;
         return;
       }catch(e){
@@ -833,7 +843,7 @@ h1,h2,h3,p{margin:0}
         lockLoading(false);
       }
     }
-    lockEl.classList.remove("hide");
+    showLock();
   })();
 })();
 </script>
